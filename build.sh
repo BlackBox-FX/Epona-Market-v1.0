@@ -5,7 +5,7 @@ set -e; cd "$(dirname "$0")"
 SDK="$LOCALAPPDATA/Android/Sdk"; BT="$SDK/build-tools/35.0.0"; JAR="$SDK/platforms/android-35/android.jar"
 O="$(mktemp -d)"; trap 'rm -rf "$O"' EXIT
 "$BT/aapt2" compile --dir res -o "$O/res.zip"
-"$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --min-sdk-version 24 --target-sdk-version 30 --version-code 5 --version-name 1.0 -o "$O/a.apk" "$O/res.zip"
+"$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --min-sdk-version 24 --target-sdk-version 30 --version-code 6 --version-name 1.1 -o "$O/a.apk" "$O/res.zip"
 javac -nowarn --release 8 -cp "$JAR" -d "$O/c" $(find src -name '*.java')
 java -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 --release --min-api 24 --lib "$JAR" --output "$O" $(find "$O/c" -name '*.class')
 (cd "$O" && "$BT/aapt" add a.apk classes.dex >/dev/null)

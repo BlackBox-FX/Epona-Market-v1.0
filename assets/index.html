@@ -9,6 +9,7 @@ header{padding:14px 18px 0}.top{display:flex;justify-content:space-between;color
 input{flex:1;min-width:0}#list{flex:1;overflow-y:auto;padding:0 18px 18px}
 .none{padding:30px;text-align:center;color:var(--dim)}
 [hidden]{display:none!important}
+#maint{margin:0 0 12px;padding:11px 14px;border-radius:6px;background:var(--gold);color:#10161c;font-weight:700;text-align:center}
 .find{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 12px}.find select{flex:1 1 130px}.lv{display:flex;align-items:center;gap:6px;color:var(--dim)}.lv input{flex:none;width:66px}
 .find button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 13px}
 .cols,.mrow{display:grid;grid-template-columns:40px minmax(0,1fr) 40px 40px 96px 52px 96px 84px 84px 84px;gap:8px;align-items:center}
@@ -30,7 +31,7 @@ input{flex:1;min-width:0}#list{flex:1;overflow-y:auto;padding:0 18px 18px}
 </style></head><body><header>
 <div class="top"><span id="count"></span><span id="at">Connecting…</span></div>
 <div class="bar"><input id="q" type="search" placeholder="Search the auction house"></div>
-<div class="find" id="find"><select id="cat"></select><select id="slot"></select><select id="cls"></select>
+<div id="maint" hidden>Maintenance</div><div class="find" id="find"><select id="cat"></select><select id="slot"></select><select id="cls"></select>
 <span class="lv">Lvl <input id="lo" type="number" inputmode="numeric" min="0" max="250" placeholder="0"> – <input id="hi" type="number" inputmode="numeric" min="0" max="250" placeholder="250"></span><button id="clear">Clear</button></div>
 <div class="cols" id="cols"></div></header><div id="list"></div><div id="box" hidden></div><script>
 const $=i=>document.getElementById(i),f=v=>v==null?"–":Math.round(v).toLocaleString("en-US");
@@ -74,7 +75,8 @@ function openItem(r){const i=M.items[r[0]],each=v=>f(v)+" g"+(r[1]>1?` <span>(${
 function kinds(){const c=$("cat").value,s=SLOT[c];$("slot").innerHTML=opts(s||["All Slots"]);$("slot").hidden=!s||c==="All";$("cls").hidden=!["All","Armour","Weapons","Jewellery"].includes(c)}
 const hm=t=>new Date(t*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 const md=t=>new Date(t*1000).toLocaleDateString([],{month:"short",day:"numeric"});
-function clock(){const e=$("at"),old=M&&Date.now()/1000-M.at>2400;
+function clock(){const e=$("at"),old=M&&Date.now()/1000-M.at>1800; // no new listings for 30 minutes: the game server is down
+ $("maint").hidden=!old||lost;
  e.textContent=M?(lost?"No connection · ":"Updated ")+(new Date(M.at*1000).toDateString()===new Date().toDateString()?"":md(M.at)+" ")+hm(M.at):lost?"No connection":"Loading…";e.className=lost||old?"old":""}
 function draw(){clock();const a=found();$("count").textContent=M?f(a.length)+(a.length===1?" listing":" listings"):"";
  $("list").innerHTML=market(a)||`<div class="none">${M?"Nothing found":lost?"No connection":"Loading…"}</div>`}
