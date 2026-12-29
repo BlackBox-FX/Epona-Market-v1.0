@@ -1,9 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Epona Market</title><style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Epona Market</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><style>
 :root{--bg:#10161c;--panel:#19232c;--alt:#151e26;--text:#f5f1e5;--dim:#a6b4bf;--line:#30404c;--gold:#f1c778;--green:#6ed9ae;--blue:#80c7ff;--red:#f18c83}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.35 Roboto,"Segoe UI",sans-serif;display:flex;flex-direction:column}
-header{padding:14px 18px 0}.top{display:flex;justify-content:space-between;color:var(--dim)}
+header{padding:14px 18px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--dim)}#at{margin-left:auto}
+.top button,.tabs button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 13px}#bell{padding:6px 10px;display:flex}#me{color:var(--gold);font-weight:600}
+.tabs{display:flex;gap:8px;align-items:center;margin-top:12px}.tabs button.on{background:var(--gold);border-color:var(--gold);color:#10161c;font-weight:700}#gold{margin-left:auto;color:var(--gold);font-weight:600;white-space:nowrap}
+#note{margin:12px 0 0;padding:10px 14px;border-radius:6px;background:var(--line);cursor:pointer}
 .old{color:var(--red)}
 .bar{display:flex;gap:10px;margin:12px 0}input,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 11px}
 input{flex:1;min-width:0}#list{flex:1;overflow-y:auto;padding:0 18px 18px}
@@ -22,14 +26,20 @@ input{flex:1;min-width:0}#list{flex:1;overflow-y:auto;padding:0 18px 18px}
 .win{width:min(520px,100%);max-height:100%;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
 .win header{display:flex;gap:14px;align-items:center;padding:0}.win header img{width:72px;height:72px;object-fit:contain}.win h2{font-size:20px;margin:0;color:var(--gold)}
 .win p{white-space:pre-line;margin:12px 0}.win ul{list-style:none;margin:0;padding:0}.win .red{color:#f05050}.sale{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
-.sale span{color:var(--dim)}.two{display:flex;flex-wrap:wrap;gap:0 16px}.sale .med{font-weight:600;white-space:nowrap}.win button{width:100%;margin-top:16px;font:inherit;font-weight:600;color:var(--text);background:var(--line);border:0;border-radius:6px;padding:11px}
+.sale span{color:var(--dim)}.two{display:flex;flex-wrap:wrap;gap:0 16px}.sale .med{font-weight:600;white-space:nowrap}.win label{display:block;margin-top:12px;color:var(--dim)}.win label input,.win label select{display:block;width:100%;margin-top:4px}.win label.tick{display:flex;gap:9px;align-items:center;color:var(--text)}.win label.tick input{width:20px;height:20px;margin:0;flex:none}
+.rem{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.rem img{width:38px;height:38px;object-fit:contain}.rem small{display:block}.win .rem button{width:auto;margin:0;padding:8px 12px}
+.win #hits button{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;margin-top:6px;padding:7px 10px;font-weight:400}#hits img{width:34px;height:34px;object-fit:contain}
+.win .bad{color:#f05050}.win small{color:var(--dim)}.row{display:flex;gap:8px;align-items:flex-end}.row label,.row button{flex:1}.win button.do{background:var(--gold);color:#10161c}.win button:disabled{opacity:.4}
+.win button{width:100%;margin-top:16px;font:inherit;font-weight:600;color:var(--text);background:var(--line);border:0;border-radius:6px;padding:11px}
 .med{color:var(--blue)}.mrow small.med{display:none;color:var(--blue)}
 @media(max-width:999px){.cols,.mrow{grid-template-columns:40px minmax(0,1fr) 40px 40px 96px 52px 96px 84px 104px}.mrow .num.med{display:none}.mrow small.med{display:block}}
 @media(min-width:701px) and (max-width:999px){.cols [data-s=m]{display:none}}
-@media(max-width:700px){.cols{display:flex;gap:16px;overflow-x:auto}.mrow{grid-template-columns:40px minmax(0,1fr) auto}.mrow .wide{display:none}}
+.bagrow{grid-template-columns:40px minmax(0,1fr) auto!important}.mrow .num.med.show{display:block!important}
+@media(max-width:700px){.tabs{gap:6px}.tabs button{padding:7px 9px;font-size:14px;white-space:nowrap}#gold{font-size:14px}.cols{display:flex;gap:16px;overflow-x:auto}.mrow{grid-template-columns:40px minmax(0,1fr) auto}.mrow .wide{display:none}}
 @media(min-width:701px){.mrow .slim{display:none}}
 </style></head><body><header>
-<div class="top"><span id="count"></span><span id="at">Connecting…</span></div>
+<div class="top"><span id="count"></span><span id="at">Connecting…</span><button id="bell" hidden aria-label="Price reminders"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zM18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/></svg></button><button id="me" hidden>Sign in</button></div>
+<div class="tabs" id="tabs" hidden><button data-t="all">Buy</button><button data-t="sell">Sell</button><button data-t="mine">My listings</button><span id="gold"></span></div><div id="note" hidden></div>
 <div class="bar"><input id="q" type="search" placeholder="Search the auction house"></div>
 <div id="maint" hidden>Maintenance</div><div class="find" id="find"><select id="cat"></select><select id="slot"></select><select id="cls"></select>
 <span class="lv">Lvl <input id="lo" type="number" inputmode="numeric" min="0" max="250" placeholder="0"> – <input id="hi" type="number" inputmode="numeric" min="0" max="250" placeholder="250"></span><button id="clear">Clear</button></div>
@@ -43,7 +53,8 @@ const COL={n:"Name",q:"Qty",l:"Lvl",s:"Slot",t:"Time",w:"Seller",b:"Bid",o:"Buyo
 // words with a meaning, as in the game's search: +warrior, -ring, +offhand ...
 const WORD={hands:["Hands","Gloves"],feet:["Feet","Shoes"],head:["Head","Hat"],torso:["Chest","Top"],legs:["Legs","Bottoms"],mainhand:["Main Hand","Main Hand Fashion"],offhand:["Offhand","Offhand Fashion"],
  ring:["Ring"],bangle:["Wrist"],wrist:["Wrist"],neck:["Neck"],misc:["Misc"]};
-let M=null,tag="",sort="n",down=false,seen=[],shown=150,lost=false;
+// sort "": as the game does before a column is chosen, in the order they were listed (that is how the data comes)
+let M=null,W=null,tag="",sort="",down=false,seen=[],shown=150,lost=false;
 const left=t=>{const h=(t-Date.now()/1000)/3600;return h<=0?"Ending":h<1?Math.ceil(h*60)+"m":Math.floor(h)+"h"};
 // AuctionHouseConfig of the game: up to 2, 12 and 24 hours
 const word=t=>{const h=Math.round((t-Date.now()/1000)/3600);return h>24?"Long":h>12?"Medium":h>2?"Short":"Very Short"};
@@ -56,9 +67,10 @@ function found(){if(!M)return[];
   return i=>i.n.toLowerCase().includes(w)});
  const ok={};for(const id in M.items){const i=M.items[id];ok[id]=(c==="All"||i.c===c)&&(!s||i.s===s)&&(k===CLS[0]||i.k.includes(k))&&i.l>=lo&&i.l<=hi&&tests.every(t=>t(i))}
  return M.rows.filter(r=>ok[r[0]])}
+const named=t=>$("q").value.toLowerCase().split(/\s+/).every(w=>info(t).n.toLowerCase().includes(w));
 function market(a){
  const key={n:r=>M.items[r[0]].n.toLowerCase(),q:r=>r[1],l:r=>M.items[r[0]].l,s:r=>M.items[r[0]].s,t:r=>r[2],w:r=>r[3].toLowerCase(),b:r=>r[4],o:r=>r[5],m:r=>(M.items[r[0]].m||0)*r[1]}[sort],d=down?-1:1;
- seen=a.map(r=>[key(r),r]).sort(([x,p],[y,q])=>(sort==="o"||sort==="m")&&(!x!==!y)?(x?-1:1):x<y?-d:x>y?d:p[2]-q[2]).map(x=>x[1]); // no buyout or median: always last
+ seen=!sort?a:a.map(r=>[key(r),r]).sort(([x,p],[y,q])=>(sort==="o"||sort==="m")&&(!x!==!y)?(x?-1:1):x<y?-d:x>y?d:p[2]-q[2]).map(x=>x[1]); // no buyout or median: always last
  $("cols").innerHTML="<i></i>"+Object.entries(COL).map(([k,n])=>`<button data-s="${k}" class="${k===sort?"on":""}">${n}${k===sort?(down?" ▼":" ▲"):""}</button>`).join("");
  return rows(0,shown)}
 function rows(from,to){return seen.slice(from,to).map((r,n)=>{const x=from+n,i=M.items[r[0]],each=v=>r[1]>1&&v?`<small>${f(v/r[1])} each</small>`:"";
@@ -70,29 +82,127 @@ function rows(from,to){return seen.slice(from,to).map((r,n)=>{const x=from+n,i=M
 function openItem(r){const i=M.items[r[0]],each=v=>f(v)+" g"+(r[1]>1?` <span>(${f(v/r[1])} each)</span>`:""),med=i.m?` <b class="med">Median ${each(i.m*r[1])}</b>`:"";
  $("box").innerHTML=`<div class="win"><header>${pic(i,r[0])}<h2>${esc(i.n)}</h2></header>${i.d?`<p>${esc(i.d)}</p>`:"<p></p>"}<ul>${i.x.map(l=>l[0]==="!"?`<li class="red">${esc(l.slice(1))}</li>`:`<li>${esc(l)}</li>`).join("")}</ul>
 <div class="sale"><span>Quantity</span><div>${f(r[1])}</div><span>Seller</span><div>${esc(r[3])}</div><span>${r[6]?"Current bid":"Starting bid"}</span><div class="two"><div>${each(r[4])}</div>${r[5]?"":med}</div>${r[6]?`<span>High bidder</span><div>${esc(r[6])}</div>`:""}
-<span>Buyout</span><div class="two"><div>${r[5]?each(r[5]):"None"}</div>${r[5]?med:""}</div><span>Time left</span><div>${word(r[2])} (${left(r[2])})</div></div><button>Close</button></div>`;
- $("box").hidden=false;history.pushState({box:1},"")}
+<span>Buyout</span><div class="two"><div>${r[5]?each(r[5]):"None"}</div>${r[5]?med:""}</div><span>Time left</span><div>${word(r[2])} (${left(r[2])})</div></div>${deal(r)}<button>Close</button></div>`;open()}
+let since=0; // a new window does not take taps for half a second: the second tap of a double one must not say yes
+function open(){since=Date.now();if($("box").hidden){$("box").hidden=false;history.pushState({box:1},"")}}
 function kinds(){const c=$("cat").value,s=SLOT[c];$("slot").innerHTML=opts(s||["All Slots"]);$("slot").hidden=!s||c==="All";$("cls").hidden=!["All","Armour","Weapons","Jewellery"].includes(c)}
 const hm=t=>new Date(t*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 const md=t=>new Date(t*1000).toLocaleDateString([],{month:"short",day:"numeric"});
-function clock(){const e=$("at"),old=M&&Date.now()/1000-M.at>1800; // no new listings for 30 minutes: the game server is down
- $("maint").hidden=!old||lost;
- e.textContent=M?(lost?"No connection · ":"Updated ")+(new Date(M.at*1000).toDateString()===new Date().toDateString()?"":md(M.at)+" ")+hm(M.at):lost?"No connection":"Loading…";e.className=lost||old?"old":""}
-function draw(){clock();const a=found();$("count").textContent=M?f(a.length)+(a.length===1?" listing":" listings"):"";
+function clock(){const e=$("at"),live=M&&M.live,old=!live&&M&&Date.now()/1000-M.at>1800; // no new listings for 30 minutes: the game server is down
+ $("maint").hidden=!old||lost||G.on;
+ e.textContent=live?"Live "+hm(M.at):M?(lost?"No connection · ":"Updated ")+(new Date(M.at*1000).toDateString()===new Date().toDateString()?"":md(M.at)+" ")+hm(M.at):lost?"No connection":"Loading…";e.className=lost||old?"old":""}
+function draw(){clock();offers();$("find").hidden=TAB!=="all";$("cols").hidden=TAB==="sell";
+ for(const b of $("tabs").querySelectorAll("button"))b.className=b.dataset.t===TAB?"on":"";$("gold").textContent=G.gold==null?"":f(G.gold)+" gold";
+ if(TAB==="sell")return bag();if(TAB==="mine")return mine();
+ const a=found();$("count").textContent=M?f(a.length)+(a.length===1?" listing":" listings"):"";
  $("list").innerHTML=market(a)||`<div class="none">${M?"Nothing found":lost?"No connection":"Loading…"}</div>`}
 async function load(){if(document.hidden)return;
  try{let r;try{r=await fetch("../data/market.json",{cache:"no-cache"});if(!r.ok)throw 0;lost=false}
-  catch(e){lost=true;if(M)return clock();r=await fetch("../data/market.json",{cache:"only-if-cached",mode:"same-origin"})} // the last one we had
-  const t=r.headers.get("ETag");if(r.ok&&(!M||!t||t!==tag)){M=await r.json();tag=t;draw();return}}catch(e){}
+  catch(e){lost=true;if(W)return clock();r=await fetch("../data/market.json",{cache:"only-if-cached",mode:"same-origin"})} // the last one we had
+  const t=r.headers.get("ETag");if(r.ok&&(!W||!t||t!==tag)){W=await r.json();tag=t;use();return}}catch(e){}
  if(M)clock();else draw()}
+// ---- signed in to the game: live listings, buying and selling
+const G={on:false,name:"",gold:null,bag:[],mine:[],used:0,most:0,choose:null,busy:false},X={},MED={},files={};let TAB="all",LIVE=null,wait=null,bagAt=0;
+const info=t=>(M&&M.items[t])||(W&&W.items[t])||X[t]||{n:"Item #"+t,i:0,c:"Other",s:"",l:0,k:[],d:"",x:[]};
+/** The texts of items that are not in the website's data: from the app's own files. */
+async function need(ids){const n=[...new Set(ids.filter(t=>!(W&&W.items[t])).map(t=>Math.floor(t/250)))];
+ await Promise.all(n.map(k=>files[k]||(files[k]=fetch(`item/${k}.json`).then(r=>r.ok?r.json():{}).then(j=>{for(const t in j){X[t]=j[t];if(MED[t])X[t].m=MED[t]}}).catch(()=>{}))))}
+async function medians(){if(G.med)return;G.med=1;try{const j=await(await fetch("../data/items.json")).json();for(const i of j.items)if(i.sales>15&&i.median)MED[i.templ]=i.median;for(const t in MED)if(X[t])X[t].m=MED[t];draw()}catch(e){G.med=0}}
+/** What the lists show: the game itself, or the website's data. */
+function use(){if(G.on&&LIVE){const items={};for(const r of [...LIVE.rows,...G.mine])items[r[0]]=(W&&W.items[r[0]])||X[r[0]]||info(r[0]);M={at:LIVE.at,rows:LIVE.rows,items,live:true}}else M=W;draw();if(window.App)tapped()}
+function note(t){$("note").textContent=t;$("note").hidden=!t}
+function bag(){const a=G.bag.filter(b=>!b[3]&&((W&&W.items[b[1]])||X[b[1]])&&named(b[1])).sort((x,y)=>info(x[1]).n.localeCompare(info(y[1]).n));seen=a;$("count").textContent=f(a.length)+(a.length===1?" item":" items")+" you can sell";
+ $("list").innerHTML=a.map((b,x)=>{const i=info(b[1]);return `<div class="mrow bagrow" data-x="${x}">${pic(i,b[1])}<div><div class="n">${esc(i.n)}</div><small>×${f(b[2])} · Lvl ${i.l} · ${esc(i.s)}</small></div><div class="num med show">${i.m?"Median "+f(i.m*b[2]):""}</div></div>`}).join("")||`<div class="none">Nothing to sell</div>`}
+function mine(){$("count").textContent=`${G.used} of ${G.most} listings used`;$("list").innerHTML=market(G.mine.filter(r=>named(r[0])))||`<div class="none">You have no listings</div>`}
+// the game's rules: the next bid is 5% higher; 1, 2 or 4% of the starting bid as deposit, at least 50
+const even=v=>{const n=Math.floor(v),d=v-n;return d>.5||(d===.5&&n%2)?n+1:n},part=(p,v)=>even(Math.fround(Math.fround(p)*Math.fround(v)));
+const TIME=[["12 hours",.01],["24 hours",.02],["48 hours",.04]],deposit=(t,v)=>Math.max(50,part(TIME[t][1],v)),MOST=999999999;
+function least(r){if(!r[6])return r[4];let v=part(1.05,r[4]);if(v===r[4])v++;return r[5]&&v>=r[5]?r[5]:v}
+let row=null,ask=null;
+function deal(r){row=r;if(!G.on||!r[7])return"";if(r[3]===G.name)return `<button data-do="cancel">Cancel this listing</button>`;
+ const m=least(r),no=v=>G.gold<v?" disabled":"";
+ return (r[5]?`<button class="do" data-do="buy"${no(r[5])}>Buy for ${f(r[5])} gold</button>`:"")+`<div class="row"><label>Your bid (at least ${f(m)})<input id="bid" type="number" inputmode="numeric" min="${m}" value="${m}"></label><button data-do="bid"${no(m)}>Bid</button></div>`
+ +`<p class="bad" id="bad"></p>`}
+const win=h=>{$("box").innerHTML=`<div class="win">${h}</div>`;open()},bad=t=>{const b=$("bad");if(b)b.textContent=t};
+const sum=e=>{const v=$(e).value.trim();return /^\d+$/.test(v)?+v:NaN};
+/** Nothing is sent before the player has seen exactly what it is and said yes. */
+function sure(title,text,yes,go){ask=go;win(`<h2>${title}</h2><p>${text}</p><button class="do" data-do="yes">${yes}</button><button>No</button>`)}
+function go(what,id,cost,send){if(wait)return note("Wait for the last one to finish");wait={what,id,cost,row,at:Date.now()};win(`<h2>One moment…</h2><p>Waiting for the game's answer.</p>`);send()}
+function sellItem(b){const i=info(b[1]),n=b[2],full=G.used>=G.most&&G.most>0;row=b;
+ win(`<header>${pic(i,b[1])}<h2>${esc(i.n)}</h2></header>${i.d?`<p>${esc(i.d)}</p>`:""}${i.m?`<div class="med">Median ${f(i.m)} g${n>1?" each":""}<span id="stack"></span></div>`:""}
+${n>1?`<label>Quantity (you have ${f(n)})<input id="n" type="number" inputmode="numeric" min="1" max="${n}" value="${n}"></label>`:""}
+<div class="row"><label>Starting bid<input id="b" type="number" inputmode="numeric" min="1"></label><label>Buyout (can be empty)<input id="o" type="number" inputmode="numeric" min="1"></label></div>
+<label>Time<select id="h">${TIME.map(t=>`<option>${t[0]}</option>`).join("")}</select></label><p>${n>1?"The prices are for all of them together. ":""}<span id="dep"></span></p><p class="bad" id="bad">${full?"All your listings are in use":""}</p>
+<button class="do" data-do="sell"${full?" disabled":""}>Sell</button><button>Close</button>`);
+ const show=()=>{if(!$("dep"))return;const v=sum("b"),c=$("n")?sum("n"):1;$("dep").textContent=v>0?`Deposit ${f(deposit($("h").selectedIndex,v))} gold.`:"";if($("stack"))$("stack").textContent=c>1?` · ${f(i.m*c)} g for ${f(c)}`:""};$("box").oninput=()=>{if(!full)bad("");show()};show()}
+// ---- price reminders: the website's listings are looked at, here while the app is open and by Android while it is closed
+let NAMES=null,HITS=[],one=null,looked=null;
+const reminders=()=>JSON.parse(App.reminders()||"[]");
+function offers(again){if(!window.App||!M||(looked===M&&!again))return;looked=M;const t=new Set(reminders().flatMap(r=>r.t));if(t.size)App.look(JSON.stringify(M.rows.filter(r=>t.has(r[0]))))}
+function remind(){const a=reminders().sort((x,y)=>x.n.localeCompare(y.n));HITS=a;
+ win(`<h2>Price reminders</h2>${a.map((r,x)=>`<div class="rem">${pic(r,r.t[0])}<div>${esc(r.n)}<small>${f(r.p)} gold or less each</small></div><button data-do="drop" data-x="${x}">Delete</button></div>`).join("")||"<p>Get a notification when an item is on the auction house for your price.</p>"}
+${a.length&&!App.mayTell()?`<p class="bad">Notifications are off for this app.</p><button data-do="tell">Turn them on</button>`:""}${a.length&&!App.mayWake()?`<p><small>Android may check only now and then while the app is closed.</small></p><button data-do="wake">Let it check every 15 minutes</button>`:""}
+<button class="do" data-do="more">New reminder</button><button>Close</button>`)}
+async function find(){medians();win(`<h2>New reminder</h2><label>Item<input id="item" autocomplete="off" placeholder="Type its name"></label><div id="hits"></div><button data-do="back">Back</button>`);$("item").focus();
+ if(!NAMES)try{NAMES=await(await fetch("item/names.json")).json()}catch(e){return}
+ const show=()=>{const e=$("item");if(!e)return;const q=e.value.toLowerCase().trim(),w=q.split(/\s+/);HITS=q.length<2?[]:NAMES.filter(n=>{const l=n[0].toLowerCase();return w.every(v=>l.includes(v))}).map(n=>[n[0].toLowerCase().indexOf(q),n]).sort(([a],[b])=>(a<0)-(b<0)||(a>0)-(b>0)).slice(0,30).map(x=>x[1]);
+  $("hits").innerHTML=HITS.map((n,x)=>`<button data-do="item" data-x="${x}">${pic({i:n[1]},n[2][0])}<span>${esc(n[0])}</span></button>`).join("")||(q.length<2?"":"<p>Nothing found</p>")};$("box").oninput=show;show()}
+/** A notification was tapped: its item, the cheapest first. */
+function tapped(){if(!M)return;const s=App.tapped();if(!s)return;const w=JSON.parse(s),t=new Set(w.t);TAB="all";$("cat").selectedIndex=$("cls").selectedIndex=0;$("lo").value=$("hi").value="";kinds();$("q").value=w.n;sort="o";down=false;again();
+ const r=M.rows.filter(r=>t.has(r[0])&&r[5]).sort((x,y)=>x[5]/x[1]-y[5]/y[1])[0];if(r)openItem(r);else{if(!$("box").hidden)history.back();note("It is not on the auction house any more")}}
+const DO={more:find,back:remind,tell(){App.askTell();history.back()},wake(){App.askWake();history.back()},drop(b){App.remind(HITS[b.dataset.x].n,0,"[]",0);remind()},
+ item(b){one=HITS[b.dataset.x];const m=(W&&W.items[one[2][0]]||{}).m||MED[one[2][0]];win(`<header>${pic({i:one[1]},one[2][0])}<h2>${esc(one[0])}</h2></header>${m?`<div class="med">Median ${f(m)} g each</div>`:""}<label>Tell me when the buyout is this much or less for each one<input id="price" type="number" inputmode="numeric" min="1"></label><p class="bad" id="bad"></p><button class="do" data-do="save">Save</button><button data-do="more">Back</button>`);$("price").focus()},
+ save(){const v=sum("price");if(!(v>=1&&v<=MOST))return bad("Type a price in gold");App.remind(one[0],one[1],JSON.stringify(one[2]),v);offers(1);remind()},
+ yes(){const a=ask;ask=null;if(a)a()},
+ buy(){const r=row,i=info(r[0]);sure("Buy this?",`${f(r[1])} × ${esc(i.n)}<br>from ${esc(r[3])}<br><b>${f(r[5])} gold</b>`,"Yes, buy it",()=>go("buy",r[7],r[5],()=>App.buy(r[7])))},
+ bid(){const r=row,i=info(r[0]),v=sum("bid"),m=least(r);if(!(v>=m))return bad(`Your bid must be at least ${f(m)}`);if(r[5]&&v>r[5])return bad("Your bid is higher than the buyout");if(v>G.gold)return bad("You do not have enough gold");
+  sure("Place this bid?",`${f(r[1])} × ${esc(i.n)}<br>from ${esc(r[3])}<br><b>${f(v)} gold</b>`,"Yes, bid",()=>go("bid",r[7],v,()=>App.bid(r[7],v)))},
+ cancel(){const r=row,i=info(r[0]);sure("Cancel this listing?",`${f(r[1])} × ${esc(i.n)}<br>You lose the deposit.`,"Yes, cancel it",()=>go("cancel",r[7],0,()=>App.cancel(r[7])))},
+ sell(){const b=row,i=info(b[1]),n=$("n")?sum("n"):1,v=sum("b"),o=$("o").value.trim()?sum("o"):0,h=$("h").selectedIndex,d=v>0?deposit(h,v):0;
+  if(!(n>=1&&n<=b[2]))return bad(`The quantity must be 1 to ${f(b[2])}`);if(!(v>=1))return bad("The starting bid must be 1 gold or more");if(!(o>=0))return bad("The buyout must be a whole number");
+  if(v>MOST||o>MOST)return bad("The price is too high");if(o&&v>=o)return bad("The buyout must be higher than the starting bid");if(d>G.gold)return bad("You do not have enough gold for the deposit");
+  sure("Put this up for sale?",`${f(n)} × ${esc(i.n)}<br>Starting bid <b>${f(v)} gold</b><br>Buyout <b>${o?f(o)+" gold":"none"}</b><br>${TIME[h][0]}, deposit ${f(d)} gold`,"Yes, sell it",()=>go("sell",b[0],d,()=>App.sell(b[0],b[1],n,b[4],h,v,o)))},
+ enter(){const n=$("name").value.trim(),p=$("pass").value;if(!n||!p)return bad("Type your name and your password");App.signIn(n,p,$("stay").checked);busy()},
+ swap(){if(wait)return note("Wait for the last one to finish");App.swap();away();$("me").textContent="Sign in";$("tabs").hidden=true;use();busy()},kept(){App.signInKept();busy()},other(){App.forget();signIn()},out(){App.signOut();history.back()},
+ pick(b){G.choose=null;App.pick(+b.dataset.id);busy()}};
+function busy(){G.busy=true;win(`<h2>Signing in…</h2><p>This takes a few seconds.</p>`)}
+function signIn(why){const k=App.kept(),b=`<p class="bad" id="bad">${esc(why||"")}</p>`,t=`<p><small>Your character is in the game while you are signed in, so leave them in a safe place. You cannot play on the same account at the same time.</small></p>`;
+ win(k?`<h2>Sign in</h2>${t}${b}<button class="do" data-do="kept">Sign in as ${esc(k)}</button><button data-do="other">Use another account</button><button>Close</button>`
+ :`<h2>Sign in</h2><label>Your game account name<input id="name" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></label><label>Password<input id="pass" type="password" autocomplete="off"></label>
+<label class="tick"><input id="stay" type="checkbox">Remember me on this device</label>${t}${b}<button class="do" data-do="enter">Sign in</button><button>Close</button>`)}
+function account(){win(`<h2>${esc(G.name)}</h2><p>${f(G.gold)} gold</p><button class="do" data-do="swap">Switch character</button><button data-do="out">Sign out</button><button>Close</button>`)}
+/** Nothing of the last character stays on the screen. */
+function away(){Object.assign(G,{on:false,busy:false,choose:null,gold:null,bag:[],mine:[]});LIVE=null;TAB="all"}
+/** Everything the game says. */
+const HEAR={state(e){if(e.state==="in"){G.on=true;G.busy=false;G.name=e.text;note("");medians();if(!$("box").hidden)history.back()}
+  if(e.state==="out"){const was=G.on,b=G.busy;away();
+   if(wait){wait=null;note("Signed out before the game answered. Look in the game whether it went through.")}else if(was)note("Signed out"+(e.text?": "+e.text:""));
+   if(b)signIn(e.text);else if(!$("box").hidden)history.back()}
+  $("me").textContent=G.on?G.name:"Sign in";$("tabs").hidden=!G.on;use()},
+ choose(e){G.choose=e.all;win(`<h2>Choose your character</h2>${e.all.map(c=>`<button data-do="pick" data-id="${c[0]}">${esc(c[1])}</button>`).join("")}`)},
+ gold(){},async bag(e){G.gold=e.gold;G.bag=e.bag;bagAt=Date.now();await need(e.bag.map(b=>b[1]));draw()},
+ async rows(e){await need(e.rows.map(r=>r[0]));if(!G.on)return;LIVE=e;use()},
+ async mine(e){await need(e.rows.map(r=>r[0]));Object.assign(G,{mine:e.rows,used:e.used,most:e.most});use()},
+ note(e){note(e.text)},
+ done(e){const w=wait;wait=null;if(!w)return;
+  if(e.ok){const r=w.row;if(w.what==="buy"||w.what==="cancel")LIVE&&(LIVE.rows=LIVE.rows.filter(x=>x[7]!==w.id));if(w.what==="bid"){const x=LIVE&&LIVE.rows.find(x=>x[7]===w.id);if(x){x[4]=w.cost;x[6]=G.name}}
+   setTimeout(()=>{if(bagAt<w.at&&G.gold!=null){G.gold-=w.cost;draw()}},2500);use()}
+  const t=(e.text||(e.ok?"Done":"The game refused it"))+(e.ok&&w.what==="buy"?" It is in your mailbox in the game.":"");
+  if($("box").hidden)note(t);else win(`<h2>${e.ok?"Done":"That did not work"}</h2><p>${esc(t)}</p><button>Close</button>`)}};
+function heard(e){if(HEAR[e.on])HEAR[e.on](e)}
 $("q").oninput=()=>again();
 $("list").onscroll=e=>{const l=e.target;if(l.scrollTop+l.clientHeight>l.scrollHeight-400&&shown<seen.length){l.insertAdjacentHTML("beforeend",rows(shown,shown+150));shown+=150}};
 $("cat").innerHTML=opts(Object.keys(SLOT));$("cls").innerHTML=opts(CLS);kinds();
 const again=()=>{shown=150;$("list").scrollTop=0;draw()};
 $("cat").onchange=()=>{kinds();again()};$("slot").onchange=$("cls").onchange=$("lo").oninput=$("hi").oninput=again;
 $("clear").onclick=()=>{for(const i of ["q","lo","hi"])$(i).value="";$("cat").selectedIndex=$("cls").selectedIndex=0;kinds();again()};
-$("cols").onclick=e=>{const b=e.target.closest("button");if(b){if(sort===b.dataset.s)down=!down;else{sort=b.dataset.s;down=false}again()}};
-$("list").onclick=e=>{const r=e.target.closest(".mrow");if(r)openItem(seen[r.dataset.x])};
-$("box").onclick=e=>{if(e.target===$("box")||e.target.tagName==="BUTTON")history.back()};window.onpopstate=()=>{$("box").hidden=true};
+$("cols").onclick=e=>{const b=e.target.closest("button");if(b){if(sort!==b.dataset.s){sort=b.dataset.s;down=false}else if(!down)down=true;else{sort="";down=false}again()}};
+$("list").onclick=e=>{const r=e.target.closest(".mrow");if(r)TAB==="sell"?sellItem(seen[r.dataset.x]):openItem(seen[r.dataset.x])};
+$("box").onclick=e=>{if(Date.now()-since<500)return;const b=e.target.closest("button");if(b&&b.dataset.do)DO[b.dataset.do](b);else if(b||e.target===$("box"))history.back()};
+window.onpopstate=()=>{$("box").hidden=true;$("box").innerHTML="";if(G.choose){G.choose=null;App.signOut()}};
+$("me").hidden=$("bell").hidden=!window.App;$("bell").onclick=remind;$("me").onclick=()=>G.on?account():signIn();$("note").onclick=()=>{$("note").hidden=true};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){TAB=b.dataset.t;again()}};
+setInterval(()=>{if(G.on&&!document.hidden&&$("box").hidden&&!wait)App.refresh()},120000);
+$("box").onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="pass")DO.enter()};
 document.addEventListener("visibilitychange",load);draw();load();setInterval(load,60000);setInterval(()=>{if(!document.hidden)draw()},60000);
 </script></body></html>
